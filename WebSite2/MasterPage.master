@@ -1,0 +1,151 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        .main-menu {
+            padding:20px;
+            background-color:#A0E7E5;
+            height:50px;
+            width:1700px;
+        }
+        
+        .main-menu li:first-child img {
+            height: 100px;
+            margin-top:-10px;
+            border: 5px solid orange;
+            border-radius:10px;
+        }
+        .portion {            
+            height: 800px;
+            width: 350px;
+            border: 1px solid black;
+            position: relative; 
+            padding: 10px;
+            border-radius: 10px;
+            z-index:-1;
+            background-color:#A0E7E5;
+            color: white;
+            border:2px solid white;
+        }
+        .menu-item {
+            margin-right:60px;
+        }
+        .main-menu .menu-item {
+            color:White;
+            text-decoration:none;
+            display:inline-block;
+            font-size:35px;
+        }
+        .main-menu .menu-item:hover {
+            
+            color:red;
+            font-size:40px;
+            transition: 0.5s;
+        }
+        .content {
+            border: 2px solid  black;
+            height: 820px;
+            width:1300px;
+            border: 2px solid white;
+            background-color:white;
+            margin-top:-822px;
+            margin-left:370px;
+        }
+       .section-title {
+        color: black;
+        text-align: center;
+        font-size: 28px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    .electronics-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .electronics-item img {
+        height: 70px;
+        width: 70px;
+        margin-right: 15px;
+        border-radius: 10px;
+        border: 2px solid white;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .electronics-item p {
+        color: white;
+        font-size: 16px;
+        margin: 0;
+    }
+
+    </style>
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+        <div id="logo"></div>
+        <asp:Menu ID="Menu1" runat="server" StaticSubMenuIndent="16px" Orientation="Horizontal" Font-Bold="True" Font-Size="35px" ForeColor="White" StaticMenuItemStyle-CssClass="menu-item" CssClass="main-menu" ClientIDMode="Static">
+                <Items>
+                    <asp:MenuItem ImageUrl="jc.jpeg" NavigateUrl="~/home.aspx" ></asp:MenuItem>
+                    <asp:MenuItem Text="Product List" Value="Product list" NavigateUrl="~/Product list.aspx"></asp:MenuItem>
+                    <asp:MenuItem Text="Add Product" Value="Add Product" NavigateUrl="~/Add Product.aspx"></asp:MenuItem>
+                    <asp:MenuItem Text="Update Product" Value="Update Product" NavigateUrl="~/Update Product.aspx"></asp:MenuItem>
+                    <asp:MenuItem Text="Profile" Value="Profile" NavigateUrl="~/pro.aspx"></asp:MenuItem>
+                    <asp:MenuItem Text="Logout" Value="Logout" NavigateUrl="~/Logout.aspx"></asp:MenuItem>
+                </Items>
+
+    <StaticMenuItemStyle CssClass="menu-item"></StaticMenuItemStyle>
+            </asp:Menu>
+       <div class="portion">
+    <h2 class="section-title">Electronics Zone</h2>
+    
+    <div class="electronics-item">
+        <img src="images/1.jpg" alt="Laptop" />
+        <p>High-performance laptops for gaming and work.</p>
+    </div>
+
+    <div class="electronics-item">
+        <img src="images/2.jpg" alt="Smartphone" />
+        <p>Latest smartphones with cutting-edge features.</p>
+    </div>
+
+    <div class="electronics-item">
+        <img src="images/3.jpg" alt="Headphones" />
+        <p>Noise-cancelling headphones for immersive sound.</p>
+    </div>
+
+    <div class="electronics-item">
+        <img src="images/4.jpg" alt="Tablet" />
+        <p>Lightweight tablets perfect for reading and media.</p>
+    </div>
+
+    <div class="electronics-item">
+        <img src="images/6.jpg" alt="Gaming Console" />
+        <p>Next-gen gaming consoles for ultimate performance.</p>
+    </div>
+
+    <div class="electronics-item">
+        <img src="images/7.jpg" alt="Drone" />
+        <p>Capture stunning aerial footage with advanced drones.</p>
+    </div>
+</div>
+        <div class="content">
+                    <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </div>
+    </form>
+</body>
+</html>
